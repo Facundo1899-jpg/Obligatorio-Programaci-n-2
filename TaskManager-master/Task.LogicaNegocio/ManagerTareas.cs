@@ -59,6 +59,23 @@ namespace Task.LogicaNegocio
             _dalTarea.GuardarTareas(tareas);
             return true;
         }
+        public bool ModificarTarea(Tarea tareaModificada)
+        {
+            var tareas = LeerTareas();
+
+            var tareaOriginal = tareas.FirstOrDefault(t => t.Id == tareaModificada.Id);
+
+            if (tareaOriginal == null)
+                return false;
+
+            tareaOriginal.Nombre = tareaModificada.Nombre;
+            tareaOriginal.Descripcion = tareaModificada.Descripcion;
+            tareaOriginal.FechaExpiracion = tareaModificada.FechaExpiracion;
+            tareaOriginal.Duracion = tareaModificada.Duracion;
+            tareaOriginal.Prioridad = tareaModificada.Prioridad;
+
+            return _dalTarea.GuardarTareas(tareas);
+        }
 
         private List<Tarea> LeerTareas()
         {

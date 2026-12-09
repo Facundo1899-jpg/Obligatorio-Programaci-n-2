@@ -2,6 +2,7 @@
 using Task.Entities;
 using Task.LogicaNegocio;
 using Tesk.Persistencia.Interfaces;
+using TaskManager.Desktop;
 
 namespace TaskManager.Desktop.FormTareas
 {
@@ -64,10 +65,19 @@ namespace TaskManager.Desktop.FormTareas
             switch (columna)
             {
                 case "btnDetalle":
-                    MessageBox.Show("Viendo detalle");
+                    FrmDetalle detalle = new FrmDetalle(tarea);
+                    detalle.ShowDialog(this);
                     break;
                 case "btnModificar":
-                    MessageBox.Show("Modificando ....");
+
+                    FrmCrearTarea frmModificar = new FrmCrearTarea(_idCuenta, tarea);
+
+                    if (frmModificar.ShowDialog(this) == DialogResult.OK)
+                    {
+                        dgvTareas.DataSource = null;
+                        dgvTareas.DataSource = _manager.CargarTareas(_idCuenta);
+                    }
+
                     break;
                 case "btnBorrar":
                     var confirmacion = MessageBox.Show("Esta seguro de eliminar la tarea?", "Confirmar",MessageBoxButtons.YesNo, MessageBoxIcon.Question);
